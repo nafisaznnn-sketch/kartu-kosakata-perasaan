@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Kosakata Perasaan • Kelas Cuaca Hati (Model P-A-D-I)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Judul Ramah Anak) & Nunito (Teks Keterangan Jelas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1E293B',
+            softblue: '#EBF4FA',
+            skyborder: '#BDE0FE',
+            mint: '#E6F4EA',
+            mintborder: '#B7E4C7',
+            pastelpink: '#FCE8ED',
+            pinkborder: '#F7C6D4',
+            lavender: '#F0EBF8',
+            lavenderborder: '#D8CCF0',
+            warmcream: '#FFFDF7',
+            sunborder: '#FDE68A',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pengaturan Dasar & Tipografi */
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #1E293B;
+      background-color: #F4F7FA;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    h1, h2, h3, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Lembar Simulasi A4 di Layar */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      margin: 0 auto;
+      padding: 12mm 12mm;
+      box-shadow: 0 20px 45px -15px rgba(30, 41, 59, 0.12);
+      border-radius: 16px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    /* Garis Potong Halus (Crop Marks) */
+    .cut-guide {
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 18px;
+      padding: 4px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    /* Efek Interaktif saat Mode Eksplorasi di Layar */
+    .interactive-mode .cut-guide {
+      cursor: pointer;
+    }
+    .interactive-mode .cut-guide:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(30, 41, 59, 0.15);
+      border-color: #94A3B8;
+    }
+
+    /* Animasi Halus Ilustrasi */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .svg-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Responsif Layar Kecil (Mobile/Tablet) */
+    @media screen and (max-width: 840px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+        border-radius: 12px;
+      }
+    }
+
+    /* ATURAN CETAK A4 SEMPURNA (@media print) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+      }
+
+      /* Sembunyikan elemen kontrol layar */
+      .no-print {
+        display: none !important;
+      }
+
+      .print-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 281mm !important;
+        height: 281mm !important;
+        margin: 0 !important;
+        padding: 4mm 5mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 3.5mm !important;
+        flex: 1;
+      }
+
+      .cut-guide {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1px dashed #94A3B8 !important;
+        padding: 2.5px !important;
+      }
+
+      .svg-float {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skyborder selection:text-navy">
+
+  <!-- PANEL KONTROL ATAS (HILANG SAAT DICETAK) -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Identitas Kit -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-skyborder to-mintborder flex items-center justify-center shadow-inner shrink-0">
+          <!-- Mini Sun-Cloud Logo SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+            <circle cx="23" cy="13" r="6.5" fill="#FBBF24" />
+            <path d="M10 26H25C27.7614 26 30 23.7614 30 21C30 18.4275 28.0571 16.3095 25.5562 16.0315C24.7568 12.5786 21.6763 10 18 10C13.7198 10 10.25 13.4698 10.25 17.75C10.25 17.9219 10.2556 18.0925 10.2666 18.2616C7.85485 18.8282 6 20.9963 6 23.6C6 26.5823 8.41766 29 11.4 29" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-fredoka text-lg sm:text-xl font-bold text-navy leading-tight">
+              Kartu Kosakata Perasaan
+            </h1>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-softblue text-sky-800 border border-skyborder">
+              Kit Kelas Cuaca Hati • P-A-D-I
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">
+            Perangkat Peace Corner (Stasiun Badai Reda) • Format Siap Cetak A4 (9 Kartu + Panduan)
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi & Filter -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button id="btnModePrint" onclick="setViewMode('print')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-navy shadow-sm">
+            📄 Tata Letak Cetak
+          </button>
+          <button id="btnModeInteractive" onclick="setViewMode('interactive')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy">
+            ✨ Mode Interaktif
+          </button>
+        </div>
+
+        <!-- Toggle Halaman Panduan Belakang -->
+        <button id="btnToggleGuide" onclick="toggleGuidePage()" class="px-3 py-2 rounded-xl text-xs font-bold bg-mint text-emerald-900 border border-mintborder hover:brightness-95 transition flex items-center gap-1.5" title="Tampilkan atau sembunyikan halaman ke-2 berisi panduan penggunaan">
+          <span id="guideStatusIcon">☑️</span> Panduan Hal. 2
+        </button>
+
+        <!-- Tombol Cetak / PDF -->
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white hover:bg-slate-800 active:scale-[0.98] transition shadow-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          Cetak / Simpan PDF (A4)
+        </button>
+      </div>
+    </div>
+
+    <!-- Baris Filter Kategori Cuaca & Tips -->
+    <div class="bg-slate-50/90 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">Filter Cuaca:</span>
+          <button onclick="filterCards('all')" data-filter="all" class="filter-btn active px-3 py-1 rounded-full text-xs font-bold bg-navy text-white transition shrink-0">
+            Semua (9)
+          </button>
+          <button onclick="filterCards('cerah')" data-filter="cerah" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-mint text-emerald-900 border border-mintborder hover:brightness-95 transition shrink-0">
+            ☀️ Cerah & Adem (3)
+          </button>
+          <button onclick="filterCards('mendung')" data-filter="mendung" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-softblue text-sky-900 border border-skyborder hover:brightness-95 transition shrink-0">
+            ⛅ Mendung & Rintik (4)
+          </button>
+          <button onclick="filterCards('badai')" data-filter="badai" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pastelpink text-rose-900 border border-pinkborder hover:brightness-95 transition shrink-0">
+            ⛈️ Badai & Hujan (2)
+          </button>
+        </div>
+
+        <p id="modeHelperText" class="text-[11px] text-slate-500 font-semibold">
+          💡 Tips Cetak: Gunakan kertas tebal (Art Carton / Buffalo 210–260 gsm) ukuran A4 lalu laminating agar awet.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTAINER UTAMA LEMBAR A4 -->
+  <main id="mainContainer" class="print-wrapper py-6 px-3 sm:px-6 flex flex-col gap-8">
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: 9 KARTU KOSAKATA PERASAAN (GRID 3x3 UKURAN A4 PORTRAIT)     -->
+    <!-- ===================================================================== -->
+    <section id="sheetPage1" class="a4-sheet flex flex-col justify-between">
+      
+      <!-- Header Kecil Lembar Cetak -->
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          <span class="font-fredoka text-xs font-semibold tracking-wide text-slate-600 uppercase">
+            Kit Kelas Cuaca Hati • Model P-A-D-I (Fase 2: Adem)
+          </span>
+        </div>
+        <span class="text-[11px] font-bold text-slate-400">
+          Stasiun Badai Reda (Peace Corner) • Potong mengikuti garis putus-putus
+        </span>
+      </div>
+
+      <!-- GRID 9 KARTU (3 KOLOM x 3 BARIS) -->
+      <div id="cardsGrid" class="cards-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 flex-1">
+        <!-- Kartu dirender secara dinamis dari data terstruktur agar rapi & konsisten -->
+      </div>
+
+      <!-- Footer Kecil Lembar Cetak -->
+      <div class="mt-2.5 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+        <span>Perangkat 2: Desain & Tata Kelola Peace Corner — Kartu Kosakata Perasaan</span>
+        <span>Halaman 1 dari 2 • Siap Cetak A4</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: PANDUAN PENGGUNAAN & KALIMAT AFIRMASI PEACE CORNER         -->
+    <!-- ===================================================================== -->
+    <section id="sheetPage2" class="a4-sheet flex flex-col justify-between">
+      <div>
+        <!-- Header Panduan -->
+        <div class="rounded-2xl bg-gradient-to-r from-softblue via-white to-mint border border-skyborder p-5 mb-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-sky-800 border border-skyborder mb-2">
+              Panduan Fasilitator & Siswa • Stasiun Badai Reda
+            </span>
+            <h2 class="font-fredoka text-2xl font-bold text-navy leading-snug">
+              Cara Menggunakan Kartu Kosakata Perasaan
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+              Membantu siswa mengenali, menamai, dan menenangkan emosi selama jeda <strong>3–5 menit</strong> pada <strong>Fase Adem (Time-In)</strong> sebelum berdialog di Papan Jembatan.
+            </p>
+          </div>
+          <!-- Ilustrasi Dekoratif Panduan -->
+          <div class="hidden sm:flex w-20 h-20 rounded-2xl bg-white border border-mintborder items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+              <circle cx="42" cy="22" r="11" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+              <path d="M18 44H44C48.4183 44 52 40.4183 52 36C52 31.884 48.8913 28.4952 44.8899 28.0504C43.6109 22.5257 38.6821 18.4 32.8 18.4C25.9517 18.4 20.4 23.9517 20.4 30.8C20.4 31.075 20.409 31.348 20.4266 31.6186C16.5678 32.5252 13.6 35.9941 13.6 40.16C13.6 44.9317 17.4683 48.8 22.24 48.8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M27 37C27 37 29 39.5 32 39.5C35 39.5 37 37 37 37" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="26.5" cy="32.5" r="1.6" fill="#1E293B"/>
+              <circle cx="37.5" cy="32.5" r="1.6" fill="#1E293B"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Langkah Praktis di Peace Corner -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <!-- Langkah 1 -->
+          <div class="rounded-2xl bg-softblue/60 border border-skyborder p-4">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-fredoka font-bold text-sm flex items-center justify-center">1</span>
+              <h3 class="font-fredoka text-base font-bold text-navy">Pilih Kartu Cuaca Hatimu</h3>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Saat tiba di <strong>Stasiun Badai Reda</strong>, lihat ke-9 kartu perasaan. Pilih satu atau dua kartu yang paling menggambarkan isi hatimu saat ini (misalnya <em>Kesal</em>, <em>Malu</em>, atau <em>Marah</em>).
+            </p>
+          </div>
+
+          <!-- Langkah 2 -->
+          <div class="rounded-2xl bg-lavender/60 border border-lavenderborder p-4">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-7 h-7 rounded-full bg-purple-600 text-white font-fredoka font-bold text-sm flex items-center justify-center">2</span>
+              <h3 class="font-fredoka text-base font-bold text-navy">Tempel di Papan "Perasaanku"</h3>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Tempelkan kartu pilihanmu pada kolom <strong>"Saat Ini Aku Merasa..."</strong> di Papan Perasaanku. Kamu tidak perlu langsung bercerita panjang jika belum siap.
+            </p>
+          </div>
+
+          <!-- Langkah 3 -->
+          <div class="rounded-2xl bg-pastelpink/55 border border-pinkborder p-4">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-7 h-7 rounded-full bg-rose-500 text-white font-fredoka font-bold text-sm flex items-center justify-center">3</span>
+              <h3 class="font-fredoka text-base font-bold text-navy">Lakukan "Langkah Adem" (3–5 Menit)</h3>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Baca kotak <strong>Langkah Adem</strong> di bagian bawah kartu. Praktikkan bersama <em>Botol Badai (Glitter Jar)</em> atau <em>Kartu Panduan Napas</em> hingga degup jantung melambat.
+            </p>
+          </div>
+
+          <!-- Langkah 4 -->
+          <div class="rounded-2xl bg-mint/65 border border-mintborder p-4">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-fredoka font-bold text-sm flex items-center justify-center">4</span>
+              <h3 class="font-fredoka text-base font-bold text-navy">Pindah ke Kartu "Tenang / Siap Bicara"</h3>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Jika cuaca hatimu sudah mereda, ganti atau pindahkan penanda ke kartu <strong>Tenang</strong> atau <strong>Siap Bicara</strong>, lalu beri sinyal ke Guru atau Duta Jembatan untuk masuk ke <strong>Fase Dialog</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ringkasan 3 Zona Cuaca Hati -->
+        <div class="rounded-2xl border border-slate-200 p-4 mb-5 bg-white">
+          <h3 class="font-fredoka text-base font-bold text-navy mb-3 flex items-center gap-2">
+            <span>🌦️</span> Mengenal 3 Kelompok Cuaca Hati pada Kartu
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl bg-mint/70 border border-mintborder p-3">
+              <div class="font-fredoka font-bold text-emerald-900 text-sm mb-1">☀️ Cerah & Adem</div>
+              <p class="text-slate-700 mb-1.5"><strong>Kartu:</strong> Tenang, Lega, Siap Bicara.</p>
+              <p class="text-slate-600 text-[11px]">Tanda pikiran sudah jernih dan siap bermusyawarah di Papan Jembatan.</p>
+            </div>
+            <div class="rounded-xl bg-softblue/80 border border-skyborder p-3">
+              <div class="font-fredoka font-bold text-sky-900 text-sm mb-1">⛅ Mendung & Rintik</div>
+              <p class="text-slate-700 mb-1.5"><strong>Kartu:</strong> Kesal, Kecewa, Malu, Bingung.</p>
+              <p class="text-slate-600 text-[11px]">Perasaan kurang nyaman yang perlu dikenali agar tidak menumpuk menjadi badai.</p>
+            </div>
+            <div class="rounded-xl bg-pastelpink/75 border border-pinkborder p-3">
+              <div class="font-fredoka font-bold text-rose-900 text-sm mb-1">⛈️ Badai & Hujan Deras</div>
+              <p class="text-slate-700 mb-1.5"><strong>Kartu:</strong> Marah, Sedih.</p>
+              <p class="text-slate-600 text-[11px]">Emosi sedang kuat. Wajib jeda tenang dulu sebelum berbicara dengan teman.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pesan Afirmasi Kelas & Tips Produksi Fisik -->
+        <div class="rounded-2xl bg-warmcream border border-sunborder p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-fredoka font-bold text-amber-900 text-sm mb-1">
+              💛 Pesan Pengingat Kelas Cuaca Hati:
+            </div>
+            <p class="text-xs text-slate-700 italic font-semibold">
+              "Semua perasaan itu wajar dan boleh dirasakan. Kita tidak menghukum perasaan, tetapi belajar menenangkannya agar bisa saling memulihkan."
+            </p>
+          </div>
+          <div class="bg-white/90 border border-amber-200 rounded-xl p-2.5 text-[11px] text-slate-600 shrink-0 sm:max-w-[230px]">
+            <strong class="text-navy block mb-0.5">Catatan Perakitan Kit:</strong>
+            Tempelkan <em>velcro</em> (perekat) atau magnet kecil di bagian belakang setiap kartu agar mudah dipasang-lepas di Papan Perasaanku.
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Halaman 2 -->
+      <div class="mt-3 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+        <span>Model Pengelolaan Kelas Restoratif Terpadu: P-A-D-I (Peka • Adem • Dialog • Ikatan)</span>
+        <span>Halaman 2 dari 2 • Panduan Penggunaan</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL INTERAKTIF SAAT KARTU DIKLIK DI MODE INTERAKTIF -->
+  <div id="cardModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4" onclick="closeModal(event)">
+    <div id="modalContent" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-skyborder relative transform transition-all" onclick="event.stopPropagation()">
+      <!-- Konten modal diisi lewat JS -->
+    </div>
+  </div>
+
+  <script>
+    // DATA 9 KARTU KOSAKATA PERASAAN LENGKAP DENGAN ILUSTRASI SVG KUSTOM
+    const FEELING_CARDS = [
+      // KATEGORI 1: CERAH & ADEM
+      {
+        id: 'tenang',
+        title: 'TENANG',
+        category: 'cerah',
+        categoryLabel: '☀️ Cerah & Adem',
+        cardBg: 'bg-mint/70',
+        borderCol: 'border-mintborder',
+        badgeBg: 'bg-white text-emerald-800 border-mintborder',
+        titleColor: 'text-emerald-950',
+        tipBg: 'bg-white/90 border-mintborder text-emerald-900',
+        description: 'Napasku teratur, pikiranku jernih, dan hatiku terasa damai.',
+        tip: 'Pertahankan senyummu!',
+        detailAction: 'Tarik napas pelan lewat hidung, tersenyum lembut, dan nikmati rasa nyaman di tubuhmu.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Sinar Matahari Lembut -->
+            <g stroke="#FBBF24" stroke-width="3" stroke-linecap="round">
+              <line x1="74" y1="12" x2="74" y2="18"/>
+              <line x1="94" y1="20" x2="90" y2="24"/>
+              <line x1="102" y1="38" x2="96" y2="38"/>
+              <line x1="54" y1="20" x2="58" y2="24"/>
+            </g>
+            <!-- Matahari Pastel -->
+            <circle cx="74" cy="38" r="19" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.2"/>
+            <!-- Wajah Matahari -->
+            <path d="M67 35C67.8 33.5 69.5 33.5 70.3 35" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M77.7 35C78.5 33.5 80.2 33.5 81 35" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M70 41C71.5 43.2 76.5 43.2 78 41" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="65.5" cy="39" r="2.2" fill="#FCA5A5" opacity="0.7"/>
+            <circle cx="82.5" cy="39" r="2.2" fill="#FCA5A5" opacity="0.7"/>
+            <!-- Awan Putih Lembut di Depan -->
+            <path d="M30 78H74C81.732 78 88 71.732 88 64C88 56.787 82.543 50.851 75.524 50.083C73.285 40.391 64.614 33.2 54.2 33.2C42.104 33.2 32.3 43.004 32.3 55.1C32.3 55.581 32.315 56.059 32.346 56.533C25.565 58.121 20.5 64.205 20.5 71.5C20.5 75.09 23.41 78 27 78H30Z" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Wajah Awan Damai -->
+            <path d="M45 59C46 57.5 48 57.5 49 59" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M59 59C60 57.5 62 57.5 63 59" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M50 65C52 67.5 56 67.5 58 65" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="43" cy="63.5" rx="3" ry="1.8" fill="#FBCFE8"/>
+            <ellipse cx="65" cy="63.5" rx="3" ry="1.8" fill="#FBCFE8"/>
+          </svg>
+        `
+      },
+      {
+        id: 'lega',
+        title: 'LEGA',
+        category: 'cerah',
+        categoryLabel: '☀️ Cerah & Adem',
+        cardBg: 'bg-mint/70',
+        borderCol: 'border-mintborder',
+        badgeBg: 'bg-white text-emerald-800 border-mintborder',
+        titleColor: 'text-emerald-950',
+        tipBg: 'bg-white/90 border-mintborder text-emerald-900',
+        description: 'Beban di dadaku berkurang setelah bercerita atau menarik napas.',
+        tip: 'Tarik napas syukur.',
+        detailAction: 'Hembuskan napas panjang dengan ringan. Kamu sudah berhasil melewati momen yang berat!',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Pelangi Pastel -->
+            <path d="M24 68C24 44.804 42.804 26 66 26C89.196 26 108 44.804 108 68" stroke="#FBCFE8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M31 68C31 48.67 46.67 33 66 33C85.33 33 101 48.67 101 68" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M38 68C38 52.536 50.536 40 66 40C81.464 40 94 52.536 94 68" stroke="#A7F3D0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M45 68C45 56.402 54.402 47 66 47C77.598 47 87 56.402 87 68" stroke="#BAE6FD" stroke-width="6" stroke-linecap="round"/>
+            <!-- Awan Kiri Tersenyum Lega -->
+            <path d="M18 77H48C52.97 77 57 72.97 57 68C57 63.36 53.49 59.54 48.98 59.05C47.54 52.82 41.97 48.2 35.28 48.2C27.51 48.2 21.2 54.51 21.2 62.28C21.2 62.59 21.21 62.9 21.23 63.2C16.87 64.22 13.6 68.13 13.6 72.82C13.6 75.13 15.47 77 17.78 77H18Z" fill="#FFFFFF" stroke="#34D399" stroke-width="2.2"/>
+            <circle cx="30" cy="64" r="1.8" fill="#1E293B"/>
+            <circle cx="41" cy="64" r="1.8" fill="#1E293B"/>
+            <path d="M32.5 68.5C34 70.5 37 70.5 38.5 68.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Awan Kanan Kecil -->
+            <path d="M76 77H102C105.866 77 109 73.866 109 70C109 66.39 106.27 63.42 102.76 63.04C101.64 58.19 97.31 54.6 92.11 54.6C86.06 54.6 81.16 59.5 81.16 65.55C81.16 65.79 81.17 66.03 81.18 66.27C77.79 67.06 75.25 70.1 75.25 73.75C75.25 75.54 76.7 77 78.5 77H76Z" fill="#FFFFFF" stroke="#34D399" stroke-width="2.2"/>
+            <!-- Kilau Bintang Kecil -->
+            <path d="M66 14L67.5 18.5L72 20L67.5 21.5L66 26L64.5 21.5L60 20L64.5 18.5L66 14Z" fill="#FBBF24"/>
+          </svg>
+        `
+      },
+      {
+        id: 'siap-bicara',
+        title: 'SIAP BICARA',
+        category: 'cerah',
+        categoryLabel: '☀️ Cerah & Adem',
+        cardBg: 'bg-mint/70',
+        borderCol: 'border-mintborder',
+        badgeBg: 'bg-white text-emerald-800 border-mintborder',
+        titleColor: 'text-emerald-950',
+        tipBg: 'bg-white/90 border-mintborder text-emerald-900',
+        description: 'Emosiku sudah mereda dan aku siap berdialog mencari solusi.',
+        tip: 'Ayo menuju Papan Jembatan!',
+        detailAction: 'Pindahkan penandamu ke tanda "Siap Bicara", lalu beri sinyal kepada Guru atau Duta Jembatan.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Jembatan Kayu Melengkung di Tengah -->
+            <path d="M36 66C48 56 72 56 84 66" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 72C48 62 72 62 84 72" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="46" y1="61" x2="46" y2="67" stroke="#B45309" stroke-width="2.2"/>
+            <line x1="60" y1="59" x2="60" y2="65" stroke="#B45309" stroke-width="2.2"/>
+            <line x1="74" y1="61" x2="74" y2="67" stroke="#B45309" stroke-width="2.2"/>
+            <!-- Awan Teman 1 (Kiri) -->
+            <path d="M12 64H38C41.866 64 45 60.866 45 57C45 53.39 42.27 50.42 38.76 50.04C37.64 45.19 33.31 41.6 28.11 41.6C22.06 41.6 17.16 46.5 17.16 52.55C17.16 52.79 17.17 53.03 17.18 53.27C13.79 54.06 11.25 57.1 11.25 60.75C11.25 62.54 12.7 64 14.5 64H12Z" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2"/>
+            <circle cx="24" cy="54" r="1.6" fill="#1E293B"/>
+            <circle cx="33" cy="54" r="1.6" fill="#1E293B"/>
+            <path d="M26 58C27.5 59.5 30 59.5 31.5 58" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Awan Teman 2 (Kanan) -->
+            <path d="M82 64H108C111.866 64 115 60.866 115 57C115 53.39 112.27 50.42 108.76 50.04C107.64 45.19 103.31 41.6 98.11 41.6C92.06 41.6 87.16 46.5 87.16 52.55C87.16 52.79 87.17 53.03 87.18 53.27C83.79 54.06 81.25 57.1 81.25 60.75C81.25 62.54 82.7 64 84.5 64H82Z" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2"/>
+            <circle cx="94" cy="54" r="1.6" fill="#1E293B"/>
+            <circle cx="103" cy="54" r="1.6" fill="#1E293B"/>
+            <path d="M96 58C97.5 59.5 100 59.5 101.5 58" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Hati Kecil di Atas Jembatan -->
+            <path d="M60 39C60 39 51 33.2 51 27.5C51 24.8 53.1 22.8 55.6 22.8C57.4 22.8 59 23.8 60 25.3C61 23.8 62.6 22.8 64.4 22.8C66.9 22.8 69 24.8 69 27.5C69 33.2 60 39 60 39Z" fill="#FDA4AF" stroke="#F43F5E" stroke-width="1.8"/>
+          </svg>
+        `
+      },
+
+      // KATEGORI 2: MENDUNG & RINTIK
+      {
+        id: 'kesal',
+        title: 'KESAL',
+        category: 'mendung',
+        categoryLabel: '⛅ Mendung & Rintik',
+        cardBg: 'bg-softblue/85',
+        borderCol: 'border-skyborder',
+        badgeBg: 'bg-white text-sky-900 border-skyborder',
+        titleColor: 'text-slate-900',
+        tipBg: 'bg-white/90 border-skyborder text-sky-950',
+        description: 'Ada hal yang terasa menjengkelkan atau tidak sesuai harapanku.',
+        tip: 'Coba napas balon 3 kali.',
+        detailAction: 'Bayangkan meniup balon besar pelan-pelan lewat mulut sebanyak 3 kali sampai bahumu turun rileks.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Awan Kelabu Lembut dengan Pipi Menggembung -->
+            <path d="M28 74H88C96.8366 74 104 66.8366 104 58C104 49.76 97.768 42.98 89.752 42.1C87.194 31.03 77.291 22.8 65.4 22.8C51.584 22.8 40.38 34.004 40.38 47.82C40.38 48.37 40.398 48.916 40.433 49.458C32.688 51.272 26.9 58.22 26.9 66.55C26.9 70.664 30.236 74 34.35 74H28Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Alis Sedikit Menukik -->
+            <path d="M47 47L55 50" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M77 47L69 50" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Mata -->
+            <circle cx="52" cy="54" r="2.5" fill="#1E293B"/>
+            <circle cx="72" cy="54" r="2.5" fill="#1E293B"/>
+            <!-- Pipi Menggembung Lucu -->
+            <circle cx="45" cy="60" r="4.5" fill="#FCA5A5" opacity="0.75"/>
+            <circle cx="79" cy="60" r="4.5" fill="#FCA5A5" opacity="0.75"/>
+            <path d="M57 62C60 60 64 60 67 62" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Kepulan Uap Kecil -->
+            <path d="M93 33C96 31 98 33 97 36" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'kecewa',
+        title: 'KECEWA',
+        category: 'mendung',
+        categoryLabel: '⛅ Mendung & Rintik',
+        cardBg: 'bg-softblue/85',
+        borderCol: 'border-skyborder',
+        badgeBg: 'bg-white text-sky-900 border-skyborder',
+        titleColor: 'text-slate-900',
+        tipBg: 'bg-white/90 border-skyborder text-sky-950',
+        description: 'Aku berharap sesuatu terjadi, tapi hasilnya belum sesuai keinginan.',
+        tip: 'Tidak apa-apa merasa sedih.',
+        detailAction: 'Akui perasaan kecewamu dengan lembut. Kamu bisa menuliskannya atau menceritakannya saat sudah siap.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Awan Mendung Pastel -->
+            <path d="M28 70H88C96.8366 70 104 62.8366 104 54C104 45.76 97.768 38.98 89.752 38.1C87.194 27.03 77.291 18.8 65.4 18.8C51.584 18.8 40.38 30.004 40.38 43.82C40.38 44.37 40.398 44.916 40.433 45.458C32.688 47.272 26.9 54.22 26.9 62.55C26.9 66.664 30.236 70 34.35 70H28Z" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Alis Sendu -->
+            <path d="M47 46L54 43" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M77 46L70 43" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Mata -->
+            <circle cx="52" cy="50" r="2.4" fill="#1E293B"/>
+            <circle cx="72" cy="50" r="2.4" fill="#1E293B"/>
+            <!-- Mulut Melengkung ke Bawah -->
+            <path d="M56 60C59 57 65 57 68 60" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Satu Tetes Rintik Air -->
+            <path d="M62 76C62 76 57 82.5 57 85.5C57 88.2614 59.2386 90.5 62 90.5C64.7614 90.5 67 88.2614 67 85.5C67 82.5 62 76 62 76Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.8"/>
+          </svg>
+        `
+      },
+      {
+        id: 'malu',
+        title: 'MALU',
+        category: 'mendung',
+        categoryLabel: '⛅ Mendung & Rintik',
+        cardBg: 'bg-lavender/75',
+        borderCol: 'border-lavenderborder',
+        badgeBg: 'bg-white text-purple-900 border-lavenderborder',
+        titleColor: 'text-slate-900',
+        tipBg: 'bg-white/90 border-lavenderborder text-purple-950',
+        description: 'Aku merasa canggung, kikuk, atau tidak nyaman jadi perhatian.',
+        tip: 'Tarik napas pelan, kamu aman.',
+        detailAction: 'Pejamkan mata sejenak di Peace Corner. Ingat, setiap anak pernah melakukan kesalahan dan belajar darinya.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Awan Utama -->
+            <path d="M28 73H88C96.8366 73 104 65.8366 104 57C104 48.76 97.768 41.98 89.752 41.1C87.194 30.03 77.291 21.8 65.4 21.8C51.584 21.8 40.38 33.004 40.38 46.82C40.38 47.37 40.398 47.916 40.433 48.458C32.688 50.272 26.9 57.22 26.9 65.55C26.9 69.664 30.236 73 34.35 73H28Z" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2.4"/>
+            <!-- Mata Mengintip Malu -->
+            <path d="M50 48C51.5 46.5 53.5 46.5 55 48" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M69 48C70.5 46.5 72.5 46.5 74 48" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Semu Pink Lembut -->
+            <ellipse cx="47" cy="54" rx="5.5" ry="3" fill="#F9A8D4" opacity="0.8"/>
+            <ellipse cx="77" cy="54" rx="5.5" ry="3" fill="#F9A8D4" opacity="0.8"/>
+            <!-- Awan Kecil Menutupi Sebagian Wajah -->
+            <path d="M44 79H80C84.97 79 89 74.97 89 70C89 65.36 85.49 61.54 80.98 61.05C79.54 54.82 73.97 50.2 67.28 50.2C59.51 50.2 53.2 56.51 53.2 64.28C53.2 64.59 53.21 64.9 53.23 65.2C48.87 66.22 45.6 70.13 45.6 74.82C45.6 77.13 47.47 79 49.78 79H44Z" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'bingung',
+        title: 'BINGUNG',
+        category: 'mendung',
+        categoryLabel: '⛅ Mendung & Rintik',
+        cardBg: 'bg-lavender/75',
+        borderCol: 'border-lavenderborder',
+        badgeBg: 'bg-white text-purple-900 border-lavenderborder',
+        titleColor: 'text-slate-900',
+        tipBg: 'bg-white/90 border-lavenderborder text-purple-950',
+        description: 'Aku masih ragu harus berbuat apa atau belum paham situasinya.',
+        tip: 'Boleh minta bantuan guru.',
+        detailAction: 'Tidak perlu menebak sendirian. Angkat tangan atau tunjukkan kartu ini kepada Guru / Duta Jembatan.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Tanda Tanya Lembut di Atas -->
+            <path d="M58 17C58 13.5 61 11 64.5 11C68 11 70.5 13.3 70.5 16.3C70.5 18.8 68.5 20.1 66.5 21.3C65.2 22.1 64.5 23 64.5 24.5" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="64.5" cy="28.5" r="1.8" fill="#8B5CF6"/>
+            <!-- Awan Kecil -->
+            <path d="M28 77H88C96.8366 77 104 69.8366 104 61C104 52.76 97.768 45.98 89.752 45.1C87.194 34.03 77.291 25.8 65.4 25.8C51.584 25.8 40.38 37.004 40.38 50.82C40.38 51.37 40.398 51.916 40.433 52.458C32.688 54.272 26.9 61.22 26.9 69.55C26.9 73.664 30.236 77 34.35 77H28Z" fill="#EEF2FF" stroke="#818CF8" stroke-width="2.4"/>
+            <!-- Ekspresi Bingung (Alis Naik Sebelah & Mulut Bergelombang) -->
+            <path d="M48 49C50 47 53 47 55 49" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M69 51L76 49" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="52" cy="55" r="2.4" fill="#1E293B"/>
+            <circle cx="72" cy="55" r="2.4" fill="#1E293B"/>
+            <path d="M56 64C58 62.5 60 65.5 62 64C64 62.5 66 65.5 68 64" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+
+      // KATEGORI 3: BADAI & HUJAN DERAS
+      {
+        id: 'marah',
+        title: 'MARAH',
+        category: 'badai',
+        categoryLabel: '⛈️ Badai & Hujan',
+        cardBg: 'bg-pastelpink/80',
+        borderCol: 'border-pinkborder',
+        badgeBg: 'bg-white text-rose-900 border-pinkborder',
+        titleColor: 'text-rose-950',
+        tipBg: 'bg-white/95 border-pinkborder text-rose-950',
+        description: 'Hatiku terasa panas dan butuh jeda sebentar sebelum berbicara.',
+        tip: 'Kocok Botol Badai di Peace Corner!',
+        detailAction: 'Kocok Botol Badai (Glitter Jar) dan amati butiran glitter turun perlahan sampai mengendap tenang.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Awan Badai Mini Ramah Anak -->
+            <path d="M28 68H88C96.8366 68 104 60.8366 104 52C104 43.76 97.768 36.98 89.752 36.1C87.194 25.03 77.291 16.8 65.4 16.8C51.584 16.8 40.38 28.004 40.38 41.82C40.38 42.37 40.398 42.916 40.433 43.458C32.688 45.272 26.9 52.22 26.9 60.55C26.9 64.664 30.236 68 34.35 68H28Z" fill="#FFE4E6" stroke="#FB7185" stroke-width="2.4"/>
+            <!-- Alis Tegas -->
+            <path d="M46 42L56 47" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M78 42L68 47" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Mata -->
+            <circle cx="52" cy="51" r="2.5" fill="#1E293B"/>
+            <circle cx="72" cy="51" r="2.5" fill="#1E293B"/>
+            <!-- Pipi Hangat -->
+            <circle cx="45" cy="55" r="3.5" fill="#FDA4AF"/>
+            <circle cx="79" cy="55" r="3.5" fill="#FDA4AF"/>
+            <!-- Mulut -->
+            <path d="M56 60C59 57.5 65 57.5 68 60" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Kilat Kuning Pastel Lucu -->
+            <path d="M62 68L55 80H62L59 92L70 78H63L66 68H62Z" fill="#FDE047" stroke="#EAB308" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'sedih',
+        title: 'SEDIH',
+        category: 'badai',
+        categoryLabel: '⛈️ Badai & Hujan',
+        cardBg: 'bg-pastelpink/80',
+        borderCol: 'border-pinkborder',
+        badgeBg: 'bg-white text-rose-900 border-pinkborder',
+        titleColor: 'text-rose-950',
+        tipBg: 'bg-white/95 border-pinkborder text-rose-950',
+        description: 'Hatiku terasa berat atau terluka karena ucapan maupun kejadian.',
+        tip: 'Peluk diri sendiri, ceritakan pelan.',
+        detailAction: 'Silangkan tangan memeluk bahumu sendiri selama 10 detik, tarik napas lembut, lalu ceritakan saat siap.',
+        svg: `
+          <svg class="w-full h-full svg-float" viewBox="0 0 120 100" fill="none">
+            <!-- Awan Hujan Lembut -->
+            <path d="M28 68H88C96.8366 68 104 60.8366 104 52C104 43.76 97.768 36.98 89.752 36.1C87.194 25.03 77.291 16.8 65.4 16.8C51.584 16.8 40.38 28.004 40.38 41.82C40.38 42.37 40.398 42.916 40.433 43.458C32.688 45.272 26.9 52.22 26.9 60.55C26.9 64.664 30.236 68 34.35 68H28Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2.4"/>
+            <!-- Alis Sedih -->
+            <path d="M47 46L54 42" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M77 46L70 42" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Mata Berkaca -->
+            <circle cx="52" cy="50" r="2.5" fill="#1E293B"/>
+            <circle cx="72" cy="50" r="2.5" fill="#1E293B"/>
+            <!-- Mulut Sedih -->
+            <path d="M56 60C59 56.5 65 56.5 68 60" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Tetes Air Mata / Hujan Biru Pastel -->
+            <path d="M44 74C44 74 40 79.5 40 82C40 84.2 41.8 86 44 86C46.2 86 48 84.2 48 82C48 79.5 44 74 44 74Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6"/>
+            <path d="M62 77C62 77 58 82.5 58 85C58 87.2 59.8 89 62 89C64.2 89 66 87.2 66 85C66 82.5 62 77 62 77Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6"/>
+            <path d="M80 74C80 74 76 79.5 76 82C76 84.2 77.8 86 80 86C82.2 86 84 84.2 84 82C84 79.5 80 74 80 74Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.6"/>
+          </svg>
+        `
+      }
+    ];
+
+    let currentFilter = 'all';
+    let currentMode = 'print';
+    let showGuide = true;
+
+    // RENDER KARTU KE DALAM GRID
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const filtered = currentFilter === 'all'
+        ? FEELING_CARDS
+        : FEELING_CARDS.filter(c => c.category === currentFilter);
+
+      grid.innerHTML = filtered.map(card => `
+        <article
+          onclick="handleCardClick('${card.id}')"
+          class="cut-guide flex flex-col justify-between bg-white"
+          aria-label="Kartu Perasaan ${card.title}"
+        >
+          <div class="h-full rounded-[14px] ${card.cardBg} border-2 ${card.borderCol} p-2.5 flex flex-col justify-between">
+            
+            <!-- Header Kartu -->
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[8.5px] font-extrabold tracking-wider uppercase text-slate-500 leading-tight">
+                KELAS CUACA HATI • P-A-D-I
+              </span>
+              <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${card.badgeBg} shrink-0">
+                ${card.categoryLabel}
+              </span>
+            </div>
+
+            <!-- Ilustrasi SVG Vektor Kustom -->
+            <div class="my-1.5 flex items-center justify-center">
+              <div class="w-24 h-20 sm:w-26 sm:h-21 rounded-2xl bg-white/85 border border-white shadow-xs flex items-center justify-center p-1">
+                ${card.svg}
+              </div>
+            </div>
+
+            <!-- Nama Perasaan & Deskripsi -->
+            <div class="text-center px-1">
+              <h2 class="font-fredoka text-xl sm:text-[22px] font-bold tracking-wide ${card.titleColor} leading-tight">
+                ${card.title}
+              </h2>
+              <p class="text-[11px] leading-snug text-slate-700 font-semibold mt-1">
+                "${card.description}"
+              </p>
+            </div>
+
+            <!-- Kotak Langkah Adem di Bagian Bawah -->
+            <div class="mt-2 rounded-xl border ${card.tipBg} px-2.5 py-1.5 text-center shadow-2xs">
+              <div class="text-[8.5px] font-extrabold uppercase tracking-wider opacity-75">
+                🌿 Langkah Adem
+              </div>
+              <div class="text-[10.5px] font-extrabold leading-tight mt-0.5">
+                ${card.tip}
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // FILTER KATEGORI CUACA
+    function filterCards(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-400');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400');
+        }
+      });
+      renderCards();
+    }
+
+    // GANTI MODE: TATA LETAK CETAK VS MODE INTERAKTIF
+    function setViewMode(mode) {
+      currentMode = mode;
+      const main = document.getElementById('mainContainer');
+      const btnPrint = document.getElementById('btnModePrint');
+      const btnInter = document.getElementById('btnModeInteractive');
+      const helper = document.getElementById('modeHelperText');
+
+      if (mode === 'interactive') {
+        main.classList.add('interactive-mode');
+        btnInter.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-navy shadow-sm';
+        btnPrint.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy';
+        helper.innerHTML = '👆 <strong>Mode Interaktif Aktif:</strong> Klik salah satu kartu perasaan di bawah untuk melihat panduan latihan tenang!';
+      } else {
+        main.classList.remove('interactive-mode');
+        btnPrint.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-navy shadow-sm';
+        btnInter.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy';
+        helper.innerHTML = '💡 <strong>Tips Cetak:</strong> Gunakan kertas tebal (Art Carton / Buffalo 210–260 gsm) ukuran A4 lalu laminating agar awet.';
+      }
+    }
+
+    // TOGGLE HALAMAN 2 (PANDUAN PENGGUNAAN)
+    function toggleGuidePage() {
+      showGuide = !showGuide;
+      const page2 = document.getElementById('sheetPage2');
+      const icon = document.getElementById('guideStatusIcon');
+      if (showGuide) {
+        page2.classList.remove('hidden');
+        icon.textContent = '☑️';
+      } else {
+        page2.classList.add('hidden');
+        icon.textContent = '⬜';
+      }
+    }
+
+    // KLIK KARTU PADA MODE INTERAKTIF
+    function handleCardClick(id) {
+      if (currentMode !== 'interactive') return;
+      const card = FEELING_CARDS.find(c => c.id === id);
+      if (!card) return;
+
+      const modal = document.getElementById('cardModal');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">
+          ✕
+        </button>
+        <div class="text-center">
+          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border ${card.badgeBg} mb-3">
+            ${card.categoryLabel}
+          </span>
+          <div class="w-32 h-28 mx-auto rounded-3xl ${card.cardBg} border-2 ${card.borderCol} flex items-center justify-center p-2 mb-3">
+            ${card.svg}
+          </div>
+          <h3 class="font-fredoka text-3xl font-bold ${card.titleColor}">${card.title}</h3>
+          <p class="text-sm text-slate-600 font-semibold mt-1.5 px-2">
+            "${card.description}"
+          </p>
+
+          <div class="mt-4 rounded-2xl ${card.cardBg} border ${card.borderCol} p-4 text-left">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              🌿 Latihan Langkah Adem (3–5 Menit):
+            </div>
+            <p class="text-sm font-bold text-navy mb-1">${card.tip}</p>
+            <p class="text-xs text-slate-700 leading-relaxed">${card.detailAction}</p>
+          </div>
+
+          <button onclick="closeModal()" class="mt-5 w-full py-2.5 rounded-xl bg-navy text-white font-fredoka font-semibold text-sm hover:bg-slate-800 transition">
+            Aku Mengerti & Siap Mencoba
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Inisialisasi awal
+    renderCards();
+  </script>
+</body>
+</html>
